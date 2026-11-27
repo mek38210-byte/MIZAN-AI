@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///C:/Users/Kareem-Elmaghraby/Desktop/ss/index.html -->
+<html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة ميزان الذكاء الاصطناعي (Mizan AI) — العرض التقديمي لمشروع التخرج</title>
+  <!-- Load Google Font Cairo for crisp Arabic executive typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./index_files/css2" rel="stylesheet">
+
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-mid: #1E3A5F;
+      --emerald: #0D7C66;
+      --emerald-light: #ECFDF5;
+      --mint: #A7F3D0;
+      --gold: #D97706;
+      --royal-gold: #C59B27;
+      --amber-light: #FFFBEB;
+      --bg-canvas: #F8FAFC;
+      --surface: #FFFFFF;
+      --row-alt: #F1F5F9;
+      --text-dark: #1E293B;
+      --text-muted: #475569;
+      --border: #CBD5E1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background-color: #091726;
+      color: var(--text-dark);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* Isolate English technical acronyms & numbers so punctuation never jumps */
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Top Control Toolbar */
+    .toolbar {
+      height: 54px;
+      background: #0B1F33;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      gap: 10px;
+      z-index: 50;
+      flex-shrink: 0;
+    }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #F8FAFC;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+
+    .btn {
+      background: rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.18);
+      border-color: var(--royal-gold);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: #0A6351;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #D97706, #C59B27);
+      border-color: #FBBF24;
+      color: #FFFFFF;
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .slide-select {
+      background: #132C47;
+      color: #F8FAFC;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      max-width: 280px;
+      cursor: pointer;
+    }
+
+    /* Main Responsive Stage Container */
+    .stage-wrapper {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(circle at center, #132C47 0%, #081421 100%);
+      padding: 12px;
+    }
+
+    /* Fixed 16:9 Widescreen Logical Canvas (1280x720) Scaled Smoothly */
+    .stage-scaler {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      flex-shrink: 0;
+    }
+
+    .slide {
+      width: 1280px;
+      height: 720px;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-canvas);
+      position: relative;
+      overflow: hidden;
+      user-select: text;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: fadeSlide 0.25s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.45; transform: scale(0.992); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Standard Content Slide Header & Footer */
+    .top-bar {
+      height: 7px;
+      width: 100%;
+      background: linear-gradient(to left, var(--emerald) 0%, var(--emerald) 28%, var(--royal-gold) 28%, var(--royal-gold) 32%, var(--navy) 32%, var(--navy) 100%);
+      flex-shrink: 0;
+    }
+
+    .slide-header {
+      padding: 12px 42px 10px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid var(--border);
+      background: #FFFFFF;
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    .header-titles {
+      flex: 1;
+    }
+
+    .slide-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .slide-subtitle {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .slide-badge-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: var(--navy);
+      border: 2px solid var(--royal-gold);
+      color: #FFFFFF;
+      font-size: 18px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .slide-body {
+      flex: 1;
+      padding: 14px 42px 10px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow: hidden;
+    }
+
+    .slide-footer {
+      height: 30px;
+      padding: 0 42px;
+      background: #FFFFFF;
+      border-top: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Tables */
+    table.exec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 41, 66, 0.06);
+      font-size: 12px;
+    }
+
+    table.exec-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      font-weight: 700;
+      text-align: right;
+      padding: 8px 11px;
+      border: 1px solid var(--navy);
+      line-height: 1.3;
+    }
+
+    table.exec-table th.th-emerald {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+
+    table.exec-table td {
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      vertical-align: middle;
+      line-height: 1.38;
+      color: var(--text-dark);
+    }
+
+    table.exec-table tr:nth-child(even) td {
+      background: var(--row-alt);
+    }
+
+    table.exec-table td.col-key {
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    table.exec-table td.col-highlight {
+      background: var(--emerald-light) !important;
+      color: #064E3B;
+      font-weight: 700;
+    }
+
+    table.exec-table tr.row-total td {
+      background: var(--amber-light) !important;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* KPI Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--emerald);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kpi-card.amber { border-top-color: var(--gold); }
+    .kpi-card.navy { border-top-color: var(--navy); }
+    .kpi-card.mint-bg { background: var(--emerald-light); }
+
+    .kpi-value {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .kpi-card.amber .kpi-value { color: #B45309; }
+    .kpi-card .kpi-value.green-txt { color: var(--emerald); }
+
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--emerald);
+      margin: 4px 0;
+    }
+
+    .kpi-card.navy .kpi-title { color: var(--navy); }
+    .kpi-card.amber .kpi-title { color: #92400E; }
+
+    .kpi-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
+
+    /* Callouts & Banners */
+    .callout {
+      background: var(--amber-light);
+      border: 1px solid #F59E0B;
+      border-right: 6px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.2px;
+      line-height: 1.45;
+      color: var(--text-dark);
+    }
+
+    .callout.emerald {
+      background: var(--emerald-light);
+      border-color: #10B981;
+      border-right-color: var(--emerald);
+    }
+
+    .callout.navy-banner {
+      background: var(--navy);
+      border: 1px solid var(--emerald);
+      border-right: 6px solid var(--royal-gold);
+      color: var(--mint);
+    }
+
+    /* Architecture Engine Cards */
+    .engine-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .engine-head {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .engine-head.emerald { background: var(--emerald); }
+    .engine-head.gold { background: #B45309; }
+
+    .engine-body {
+      padding: 10px 14px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .engine-body ul {
+      padding-right: 16px;
+    }
+
+    .engine-body li {
+      margin-bottom: 4px;
+    }
+
+    /* 5-Step Workflow Cards */
+    .grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .step-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 3px 10px rgba(15, 41, 66, 0.05);
+    }
+
+    .step-num {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #FFFFFF;
+      font-size: 19px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .step-num.emerald { background: var(--emerald); }
+    .step-num.gold { background: var(--gold); }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 11.8px;
+      color: var(--text-dark);
+      line-height: 1.48;
+    }
+
+    /* Slide 1 Hero Cover */
+    .cover-slide {
+      background: linear-gradient(135deg, #091B2E 0%, #0F2942 58%, #13395C 100%);
+      color: #FFFFFF;
+      padding: 46px 64px;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .cover-accent-right {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 14px;
+      height: 100%;
+      background: linear-gradient(to bottom, var(--emerald), var(--royal-gold));
+    }
+
+    .cover-pill {
+      display: inline-block;
+      background: rgba(13, 124, 102, 0.28);
+      border: 1.5px solid #10B981;
+      color: var(--mint);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .cover-title {
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #FFFFFF;
+      margin: 14px 0;
+      max-width: 1080px;
+    }
+
+    .cover-title span.gold-hl {
+      color: #FBBF24;
+    }
+
+    .cover-subtitle {
+      font-size: 18px;
+      font-weight: 600;
+      color: #CBD5E1;
+      line-height: 1.55;
+      max-width: 1020px;
+      border-right: 4px solid var(--royal-gold);
+      padding-right: 16px;
+    }
+
+    .cover-footer-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 155, 39, 0.45);
+      border-radius: 12px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #F8FAFC;
+    }
+
+    /* Speaker Notes Drawer */
+    .notes-drawer {
+      background: #0F2338;
+      border-top: 2px solid var(--royal-gold);
+      color: #E2E8F0;
+      padding: 10px 24px;
+      font-size: 13px;
+      line-height: 1.55;
+      max-height: 118px;
+      overflow-y: auto;
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .notes-drawer.open {
+      display: block;
+    }
+
+    .notes-label {
+      color: #FBBF24;
+      font-weight: 800;
+      margin-left: 8px;
+    }
+
+    /* Slide Overview Grid Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 13, 23, 0.85);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: #0F2942;
+      border: 1px solid var(--royal-gold);
+      border-radius: 14px;
+      width: 100%;
+      max-width: 1060px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+
+    .modal-head {
+      padding: 14px 20px;
+      background: #091B2E;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .overview-grid {
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .overview-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .overview-item:hover, .overview-item.current {
+      border-color: #FBBF24;
+      background: rgba(13, 124, 102, 0.25);
+    }
+
+    .overview-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FBBF24;
+      margin-bottom: 4px;
+    }
+
+    .overview-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    /* Toast Notification (replaces alert) */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: var(--navy);
+      color: #FFFFFF;
+      border: 1px solid var(--royal-gold);
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    /* Print / Save as PDF Rules: Each slide prints as exact 16:9 widescreen page */
+    @page {
+      size: 13.333in 7.5in;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        height: auto !important;
+        width: auto !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+
+      .toolbar, .notes-drawer, .modal-backdrop, .toast {
+        display: none !important;
+      }
+
+      .stage-wrapper {
+        display: block !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: visible !important;
+      }
+
+      .stage-scaler {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+
+      .slide {
+        display: flex !important;
+        width: 1280px !important;
+        height: 720px !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        animation: none !important;
+      }
+
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation & Control Toolbar -->
+  <header class="toolbar">
+    <div class="toolbar-group">
+      <div class="brand-pill">
+        <span class="brand-dot"></span>
+        <span>منصة <span class="ltr">Mizan AI</span></span>
+      </div>
+      <select id="slideSelector" class="slide-select" aria-label="اختر الشريحة"><option value="0">1. الغلاف: منصة ميزان الذكاء الاصطناعي (Mizan AI)</option><option value="1">2. الملخص التنفيذي: لماذا تختلف الفكرة عن المشاريع المعتادة؟</option><option value="2">3. تشخيص الأزمة السياساتية المزدوجة في مصر (2025–2026)</option><option value="3">4. الدليل الأكاديمي والإمبريقي: المشكلة ليست في الكربون بل في البيانات</option><option value="4">5. التعرض القطاعي لصادرات مصر لـ CBAM والمفارقة السياساتية</option><option value="5">6. تحليل البدائل الموجودة والفجوة السوقية (Competitive Gap)</option><option value="6">7. الحل المقترح: منظومة ميزان وتكامل الأطراف الخمسة (Ecosystem)</option><option value="7">8. البنية التقنية للذكاء الاصطناعي: أربعة محركات هندسية منضبطة</option><option value="8">9. مسار التشغيل المتكامل والمخرجات المؤتمتة (5 خطوات)</option><option value="9">10. دراسة حالة كمية: محاكاة أثر التوثيق الدقيق على مُصدِّر يوريا مصري</option><option value="10">11. البُعد السياساتي الحكومي: التوأم الرقمي والبيئة التجريبية (B2G Sandbox)</option><option value="11">12. النموذج المالي واقتصاديات الوحدة: سيناريو تحفظي لثلاث سنوات</option><option value="12">13. خارطة طريق التنفيذ التجريبي وإدارة المخاطر (12 شهراً)</option><option value="13">14. الخاتمة وأهم أسئلة المناقشة المتوقعة من الدكتور (Defense Q&amp;A)</option></select>
+    </div>
+
+    <div class="toolbar-group">
+      <!-- In RTL: Right Arrow = Previous Slide, Left Arrow = Next Slide -->
+      <button id="prevBtn" class="btn" title="الشريحة السابقة (سهم يمين)" disabled="">▶ السابق</button>
+      <button id="nextBtn" class="btn btn-primary" title="الشريحة التالية (سهم يسار أو مسافة)">التالي ◀</button>
+      <button id="overviewBtn" class="btn" title="عرض جميع الشرائح">شبكة الشرائح</button>
+      <button id="notesBtn" class="btn" title="إظهار أو إخفاء ملاحظات المتحدث">ملاحظات المتحدث</button>
+      <button id="fullscreenBtn" class="btn" title="وضع ملء الشاشة">ملء الشاشة</button>
+      <button id="printBtn" class="btn btn-gold" title="طباعة أو حفظ العرض كملف PDF">طباعة / حفظ كـ <span class="ltr">PDF</span></button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Stage -->
+  <main class="stage-wrapper" id="stageWrapper">
+    <div class="stage-scaler" id="stageScaler" style="transform: scale(0.789062);">
+
+      <!-- =====================================================================
+           SLIDE 1: COVER SLIDE
+           ===================================================================== -->
+      <section class="slide cover-slide active" data-title="الغلاف: منصة ميزان الذكاء الاصطناعي (Mizan AI)" data-notes="يبدأ العرض بتوضيح أن الفكرة المختارة لا تقتصر على بناء نموذج ذكاء اصطناعي لرصد ملوث فيزيائي منفرد، بل تعالج البنية التنظيمية والمالية والبياناتية التي تتحكم في نفاذ الصادرات المصرية إلى أوروبا وتصنع الفارق بين مجرد إصدار تشريع بيئي وبين تنفيذه الفعلي على أرض الواقع.">
+        <div class="cover-accent-right"></div>
+
+        <div class="cover-pill">
+          التقاء السياسات البيئية (<span class="ltr">Environmental Policy</span>) بهندسة البيانات والذكاء الاصطناعي (<span class="ltr">RegTech &amp; AI</span>)
+        </div>
+
+        <div>
+          <h1 class="cover-title">
+            منصة <span class="gold-hl">ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>)</span>:<br>
+            التكنولوجيا التنظيمية والذكاء السياساتي للامتثال البيئي وحوكمة الكربون في مصر
+          </h1>
+          <p class="cover-subtitle">
+            تحويل فجوة البيانات الصناعية والتشابك التشريعي من أعباء تصديرية مقدرة بنحو <strong style="color:#FBBF24;">317 مليون دولار سنوياً</strong> إلى محرك للتحول الأخضر والتمويل الصناعي
+          </p>
+        </div>
+
+        <div class="cover-footer-card">
+          <span>إعداد: <strong style="color:#FBBF24;">كريم محمد حسن</strong></span>
+          <span>برنامج نظم معلومات السياسات العامة (<span class="ltr">PPIS</span>) — الفرقة الرابعة (مجموعة <span class="ltr">C</span>)</span>
+          <span>كلية التجارة، جامعة أسيوط | نوفمبر 2026</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 2: EXECUTIVE SUMMARY
+           ===================================================================== -->
+      <section class="slide" data-title="الملخص التنفيذي: لماذا تختلف الفكرة عن المشاريع المعتادة؟" data-notes="توضح هذه الشريحة للدكتور في دقيقتين لماذا تقف هذه الفكرة في صميم تقاطع السياسات العامة مع الذكاء الاصطناعي؛ فهي تحل إشكالية الامتثال بدون بيانات والتشريع بدون محاكاة اقتصادية مسبقة.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">الملخص التنفيذي: لماذا تختلف هذه الفكرة عن المشاريع البيئية المعتادة؟</h2>
+            <p class="slide-subtitle">تأطير التحدي البيئي بوصفه أزمة حوكمة بيانات وتنفيذ سياسات قبل أن يكون أزمة تلوث مادي مجردة</p>
+          </div>
+          <div class="slide-badge-num">02</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="exec-table">
+            <thead>
+              <tr>
+                <th style="width:18%;">وجه المقارنة</th>
+                <th style="width:39%;">المشاريع البيئية التقليدية في الذكاء الاصطناعي</th>
+                <th class="th-emerald" style="width:43%;">مشروع ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">نطاق التدخل</td>
+                <td>مراقبة مخرج فيزيائي منفرد (كاميرا لفرز المخلفات أو حساس لمدخنة واحدة)</td>
+                <td class="col-highlight">الطبقة التنظيمية والمالية والبياناتية التي تربط المصنع بالقانون والبنك والمدقق والدولة</td>
+              </tr>
+              <tr>
+                <td class="col-key">المشكلة الجذرية</td>
+                <td>ارتفاع الانبعاثات أو التلوث التشغيلي في نقطة مادية معينة</td>
+                <td class="col-highlight">غياب بيانات <span class="ltr">MRV</span> الموثقة وتشابك الامتثال بين التشريعات المصرية والأوروبية</td>
+              </tr>
+              <tr>
+                <td class="col-key">الأثر والقيمة</td>
+                <td>وفر تشغيلي موضعي والتزام سلبي بالحدود القانونية</td>
+                <td class="col-highlight">حماية تنافسية الصادرات، خفض فاتورة <span class="ltr">CBAM</span>، التمويل الأخضر، ومحاكاة السياسات (<span class="ltr">Policy Sandbox</span>)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="grid-4">
+            <div class="kpi-card amber">
+              <div class="kpi-value">317 مليون دولار</div>
+              <div class="kpi-title">أعباء <span class="ltr">CBAM</span> السنوية المقدرة</div>
+              <div class="kpi-desc">تقدير نموذجي سنوي (معهد التخطيط القومي والسردية الوطنية 2026) يتطلب بيانات محلية لحمايته</div>
+            </div>
+            <div class="kpi-card navy">
+              <div class="kpi-value">455 شركة</div>
+              <div class="kpi-title">فجوة الإدارة الخضراء</div>
+              <div class="kpi-desc">متوسط مؤشر الإدارة الخضراء <strong>0.15</strong> فقط، و<strong>10%</strong> لديها مدير بيئي (دراسة <span class="ltr">Springer</span>)</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-value green-txt">96 منشأة كبرى فقط</div>
+              <div class="kpi-title">محدودية الرصد (<span class="ltr">CEMS</span>)</div>
+              <div class="kpi-desc"><strong>501 نقطة رصد</strong> فقط مقابل <strong>162–177</strong> منطقة صناعية و<strong>3.858 مليون</strong> منشأة</div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-value">0 يورو خصم</div>
+              <div class="kpi-title">تسرب تسعير الكربون</div>
+              <div class="kpi-desc">غياب سعر كربون محلي يحوّل الرسوم الكربونية كاملة للخزانة الأوروبية</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 2 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 3: DUAL POLICY CRISIS 2025-2026
+           ===================================================================== -->
+      <section class="slide" data-title="تشخيص الأزمة السياساتية المزدوجة في مصر (2025–2026)" data-notes="يبرز التمييز القانوني الدقيق في هذه الشريحة احتراماً للمرجعية التشريعية المصرية؛ نفصل بوضوح بين عقوبات المخالفات الصناعية اليومية (السجل البيئي، والمخلفات الصلبة) وبين العقوبات المغلظة الخاصة بالتلوث البحري أو تهريب النفايات الخطرة، مع تسليط الضوء على خطر الخلط بين السوق الطوعي والإلزامي.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">تشخيص الأزمة السياساتية المزدوجة في مصر (2025–2026)</h2>
+            <p class="slide-subtitle">أربعة مسارات تشريعية متقاطعة خلال 2026 تجعل الإدارة اليدوية عبر جداول البيانات عرضة للأخطاء والغرامات</p>
+          </div>
+          <div class="slide-badge-num">03</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="exec-table" style="font-size:11.6px;">
+            <thead>
+              <tr>
+                <th style="width:18%;">المسار التشريعي</th>
+                <th style="width:23%;">الإطار القانوني الحاكم</th>
+                <th style="width:29%;">الالتزام المطلوب من المنشآت</th>
+                <th style="width:30%;">العقوبات والضغوط المالية المرتبطة بالمخالفة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">1. الضغوط التجارية الأوروبية</td>
+                <td>آلية <span class="ltr">CBAM</span> (المرحلة النهائية منذ 1 يناير 2026) واشتراطات <span class="ltr">DPP</span> و<span class="ltr">PPWR</span></td>
+                <td>إبلاغ منتج-بمنتج وفق رموز <span class="ltr">CN</span> (8 أرقام) والتحقق الإلزامي عبر جهة معتمدة <span class="ltr">ISO 17029</span> قبل الإقرار السنوي</td>
+                <td>فرض قيم افتراضية عقابية أعلى؛ وتشير التقديرات لغرامات تصل إلى <strong>100 يورو/طن</strong> فائض (صادرات مصر المشمولة <strong>2.78 مليار يورو</strong> في 2025)</td>
+              </tr>
+              <tr>
+                <td class="col-key">2. قانون البيئة المحلي وتعديلاته</td>
+                <td>قانون <strong>4 لسنة 1994</strong> وتعديلاته (قانون <strong>9/2009</strong> و<strong>105/2015</strong>)</td>
+                <td>دراسات تقييم الأثر البيئي <span class="ltr">EIA</span> عبر منصة <span class="ltr">IDEIA</span> (خلال 30 يوماً) والسجل البيئي الدائم (مادة 17)</td>
+                <td>مخالفة السجل البيئي (مادة 84 مكرراً): حبس حتى سنة وغرامة <strong>5 آلاف–100 ألف جنيه</strong> ووقف/غلق النشاط؛ وتصل الجرائم البحرية والخطرة إلى <strong>5 ملايين جنيه</strong></td>
+              </tr>
+              <tr>
+                <td class="col-key">3. حوكمة المخلفات والبلاستيك</td>
+                <td>قانون <strong>202 لسنة 2020</strong> وقرار رئيس الوزراء <strong>662 لسنة 2025</strong></td>
+                <td>التسجيل بمنصة <span class="ltr">WIMS</span>، تقديم إقرار ربع سنوي، وسداد <strong>37.5 جنيه/كجم</strong> لأكياس التسوق البلاستيكية</td>
+                <td>تسليم لغير مرخص له (مادة 71): <strong>10–100 ألف جنيه</strong>؛ الاستيراد بدون تصريح (مادة 67): <strong>100 ألف–مليون جنيه</strong>؛ الخطرة (مادة 73): سجن 5 سنوات و<strong>500 ألف–3 ملايين جنيه</strong></td>
+              </tr>
+              <tr>
+                <td class="col-key">4. التشريع الكربوني الناشئ (2026)</td>
+                <td>مشروع قانون حوكمة الكربون (يوليو 2026)، المنصة الموحدة (يونيو 2026)، وبورصة <span class="ltr">EGCX</span></td>
+                <td>الاستعداد لبناء نظام <span class="ltr">MRV</span> وطني وتقارير البصمة الكربونية والتمييز الصارم بين السوق الطوعي والإلزامي</td>
+                <td>خطر جسيم لخلط المصدّرين بين أرصدة بورصة المناخ الطوعية (<span class="ltr">EGCX</span>) وبين التزامات <span class="ltr">CBAM</span> الحدودية التي لا تقبلها</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 3 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 4: EMPIRICAL & ACADEMIC EVIDENCE
+           ===================================================================== -->
+      <section class="slide" data-title="الدليل الأكاديمي والإمبريقي: المشكلة ليست في الكربون بل في البيانات" data-notes="توضح الشريحة نقطتي قوة منهجيتين أمام المناقشين: الإقرار بأن البيانات الكمية لدراسة Springer تستند إلى مسح 2020 بينما أوضحت مقابلاتها النوعية امتثال المصدّرين الكبار لاحقاً عبر استشاريين، مما يثبت أن الفجوة الفعلية اليوم تتركز في الشركات المتوسطة والصغيرة، بالإضافة للفارق الشاسع بين تغطية 96 منشأة وبين 162 إلى 177 منطقة صناعية.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">الدليل الأكاديمي والإمبريقي: المشكلة ليست في الكربون بل في البيانات</h2>
+            <p class="slide-subtitle">شواهد كمية موثقة مع الشفافية حول الإطار الزمني لكل مصدر بيانات (مسح 2020، وتقارير 2022–2025)</p>
+          </div>
+          <div class="slide-badge-num">04</div>
+        </div>
+
+        <div class="slide-body" style="flex-direction:row; align-items:stretch; gap:18px;">
+          <!-- Right Column: Evidence Table -->
+          <div style="flex: 1.65; display:flex; flex-direction:column;">
+            <table class="exec-table" style="height:100%; font-size:11.8px;">
+              <thead>
+                <tr>
+                  <th style="width:33%;">المؤشر البحثي أو الإحصائي</th>
+                  <th style="width:31%;">المصدر والإطار الزمني</th>
+                  <th style="width:36%;">التفسير السياساتي الداعم للمشروع</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="col-key">مؤشر الإدارة الخضراء: <strong>0.15</strong><br>مدير بيئي: <strong>10%</strong> | أهداف مناخية: <strong>11%</strong></td>
+                  <td>دراسة <span class="ltr">Springer</span> (2025) على <strong>455 شركة مصرية</strong>؛ استندت لمسح البنك الدولي (2020) ومقابلات نوعية</td>
+                  <td>يكشف الجذر الهيكلي لضعف التتبع الداخلي؛ يستحيل الاعتماد على الإبلاغ اليدوي دون أتمتة الامتثال</td>
+                </tr>
+                <tr>
+                  <td class="col-key">نسبة الشركات المقيدة تمويلياً: <strong>17%</strong><br>في القطاعات المتأثرة بـ <span class="ltr">CBAM</span></td>
+                  <td>المصدر نفسه ومشاورات مشروع <span class="ltr">FIDE</span> (2025–2026)</td>
+                  <td>تعوق القيود الائتمانية استثمارات كفاءة الطاقة المربحة عند غياب ملفات <span class="ltr">MRV</span> تقنع البنوك</td>
+                </tr>
+                <tr>
+                  <td class="col-key">تغطية <span class="ltr">CEMS</span>: <strong>96 منشأة كبرى</strong><br>(<strong>501 نقطة</strong>) مقابل <strong>162–177</strong> منطقة</td>
+                  <td>وزارة البيئة (2025)، التعداد الاقتصادي (2023)، ومجلس الوزراء (مارس 2025)</td>
+                  <td>المصانع المتوسطة والصغيرة (<strong>48.5%</strong> من <strong>3.858 مليون</strong> منشأة) تقع خارج الرصد اللحظي المباشر</td>
+                </tr>
+                <tr>
+                  <td class="col-key">كلفة تلوث الهواء: <strong>1.4%</strong> من الناتج<br>بالقاهرة الكبرى و<strong>&gt;90 ألف</strong> وفاة (2019)</td>
+                  <td>تقرير البنك الدولي <span class="ltr">CCDR</span> (2022) وتقديرات <span class="ltr">IHME</span></td>
+                  <td>تحسّن <span class="ltr">PM</span> من <strong>157</strong> (2015) إلى <strong>102</strong> <span class="ltr">µg/m³</span> (2025)، وبلوغ هدف 2030 يتطلب توسيع الرصد</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Left Column: 3 Highlight KPI Cards -->
+          <div style="flex: 1; display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div class="kpi-card navy" style="flex:1;">
+              <div class="kpi-value">0.15 / 1.00</div>
+              <div class="kpi-title">مؤشر الإدارة الخضراء (455 شركة)</div>
+              <div class="kpi-desc"><strong>10% فقط</strong> لديها مدير بيئي متخصص — أتمتة الدور الإداري ضرورة حتمية</div>
+            </div>
+            <div class="kpi-card amber" style="flex:1;">
+              <div class="kpi-value">17% مقيدة تمويلياً</div>
+              <div class="kpi-title">عجز التمويل الأخضر</div>
+              <div class="kpi-desc">تمتلك مشاريع موفرة للطاقة لكنها تفتقر لملف فني موثق يقبل به الممول البنكي</div>
+            </div>
+            <div class="kpi-card mint-bg" style="flex:1;">
+              <div class="kpi-value green-txt">48.5% <span class="ltr">MSMEs</span></div>
+              <div class="kpi-title">فجوة القاعدة الصناعية (3.858M منشأة)</div>
+              <div class="kpi-desc">امتثل الكبار عبر استشاريين، وتتركز الفجوة اليوم في الشركات المتوسطة والصغيرة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 4 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 5: SECTORAL EXPOSURE & POLICY PARADOX
+           ===================================================================== -->
+      <section class="slide" data-title="التعرض القطاعي لصادرات مصر لـ CBAM والمفارقة السياساتية" data-notes="يُشار هنا إلى سبب التباين بين تقدير السردية الوطنية للأسمدة (18 مليون دولار) ومخاوف معهد التخطيط القومي حول قطاع تبلغ صادراته الأوروبية 993 مليون دولار: لأن القيم الافتراضية الأوروبية مع ارتفاع أسعار الكربون وتآكل الحصص المجانية تضاعف الكلفة سريعاً، كما أن بعض منتجات الصلب تفتقر لقيم مصرية مخصصة فتدفع قيم الدول الأخرى.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">التعرض القطاعي لصادرات مصر لـ <span class="ltr">CBAM</span> والمفارقة السياساتية</h2>
+            <p class="slide-subtitle">إجمالي صادرات السلع المشمولة لأوروبا <strong>2.78 مليار يورو</strong> (<strong>6.54 مليون طن</strong>) في 2025 وفق إحصاءات التجارة</p>
+          </div>
+          <div class="slide-badge-num">05</div>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:flex; gap:16px; flex:1;">
+            <!-- Right: Sector Table -->
+            <div style="flex:1.25;">
+              <table class="exec-table" style="height:100%; font-size:11.5px;">
+                <thead>
+                  <tr>
+                    <th style="width:19%;">القطاع</th>
+                    <th style="width:25%;">العبء السنوي (السردية الوطنية)</th>
+                    <th style="width:21%;">من الصادرات / الإنتاج</th>
+                    <th style="width:35%;">ملاحظات وقيم 2026–2030</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-key">الحديد والصلب</td>
+                    <td><strong>236 مليون دولار</strong><br>(+32M طاقة غير مباشرة)</td>
+                    <td><strong>25%</strong> صادرات<br><strong>5.7%</strong> إنتاج</td>
+                    <td>غياب قيم مصرية لبنود <span class="ltr">CN 7214/7208</span> يفرض رسم <strong>252.37–256.69 يورو/طن</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">الألومنيوم</td>
+                    <td><strong>43 مليون دولار</strong></td>
+                    <td><strong>8%</strong> صادرات<br><strong>3.6%</strong> إنتاج</td>
+                    <td>اعتمادية مرتفعة: <strong>79%</strong> من إجمالي الإنتاج المصري يُصدّر لأوروبا</td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">الأسمدة</td>
+                    <td><strong>18 مليون دولار</strong><br>(صادرات 993M في 2024)</td>
+                    <td><strong>2%</strong> صادرات<br><strong>0.7%</strong> إنتاج</td>
+                    <td>مصر زوّدت أوروبا بـ <strong>44.3%</strong> من اليوريا (2025)؛ كلفة افتراضية <strong>43.17 يورو</strong> في 2026</td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">الأسمنت</td>
+                    <td>محدود القيمة</td>
+                    <td>شبه معدوم</td>
+                    <td>كلفة افتراضية للطن <strong>63.36 يورو</strong> (2026) وتقفز إلى <strong>109.82 يورو</strong> (2030)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Left: Inline SVG RTL Bar Chart -->
+            <div style="flex:1; background:#FFFFFF; border:1px solid var(--border); border-radius:10px; padding:12px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="font-size:13.5px; font-weight:800; color:var(--navy); text-align:center;">
+                توزيع أعباء <span class="ltr">CBAM</span> السنوية المقدرة (مليون دولار)
+              </div>
+              <svg viewBox="0 0 460 245" style="width:100%; height:225px;" aria-label="رسم بياني لتوزيع أعباء CBAM القطاعية">
+                <!-- Horizontal Gridlines -->
+                <line x1="55" y1="30" x2="435" y2="30" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="55" y1="75" x2="435" y2="75" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="55" y1="120" x2="435" y2="120" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="55" y1="165" x2="435" y2="165" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="55" y1="210" x2="435" y2="210" stroke="#64748B" stroke-width="1.5"></line>
+
+                <!-- Y-Axis Labels -->
+                <text x="46" y="34" text-anchor="end" font-size="11" fill="#64748B" font-family="Segoe UI">250</text>
+                <text x="46" y="79" text-anchor="end" font-size="11" fill="#64748B" font-family="Segoe UI">187</text>
+                <text x="46" y="124" text-anchor="end" font-size="11" fill="#64748B" font-family="Segoe UI">125</text>
+                <text x="46" y="169" text-anchor="end" font-size="11" fill="#64748B" font-family="Segoe UI">62</text>
+                <text x="46" y="214" text-anchor="end" font-size="11" fill="#64748B" font-family="Segoe UI">0</text>
+
+                <!-- RTL Bars: Right = Iron & Steel ($236M), Middle = Aluminum ($43M), Left = Fertilizers ($18M) -->
+                <!-- Bar 1 (Right): 236/250 * 180 = 169.9px -->
+                <rect x="330" y="40" width="72" height="170" rx="6" fill="#0F2942"></rect>
+                <text x="366" y="32" text-anchor="middle" font-size="13" font-weight="800" fill="#0F2942" font-family="Segoe UI">$236M</text>
+                <text x="366" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B" font-family="Cairo">الحديد والصلب</text>
+
+                <!-- Bar 2 (Middle): 43/250 * 180 = 31px -->
+                <rect x="208" y="179" width="72" height="31" rx="5" fill="#0D7C66"></rect>
+                <text x="244" y="171" text-anchor="middle" font-size="13" font-weight="800" fill="#0D7C66" font-family="Segoe UI">$43M</text>
+                <text x="244" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B" font-family="Cairo">الألومنيوم</text>
+
+                <!-- Bar 3 (Left): 18/250 * 180 = 13px -->
+                <rect x="86" y="197" width="72" height="13" rx="4" fill="#D97706"></rect>
+                <text x="122" y="189" text-anchor="middle" font-size="13" font-weight="800" fill="#B45309" font-family="Segoe UI">$18M</text>
+                <text x="122" y="230" text-anchor="middle" font-size="12" font-weight="700" fill="#1E293B" font-family="Cairo">الأسمدة</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Bottom Callout Banner -->
+          <div class="callout">
+            <strong>المفارقة السياساتية الكبرى (تسرب العائد لأوروبا):</strong> ارتفع سعر شهادة <span class="ltr">CBAM</span> من <strong>75.36 يورو</strong> (<span class="ltr">Q1 2026</span>) إلى <strong>82.32 يورو</strong> (<span class="ltr">Q3 2026</span>) ووصل مزاد <span class="ltr">EEX</span> إلى <strong>87.40 يورو</strong> (نوفمبر 2026)، بينما تتآكل الحصص المجانية من <strong>97.5%</strong> (2026) إلى <strong>51.5%</strong> (2030) ثم <strong>0%</strong> (2034). وبخصم <strong>0 يورو محلياً</strong> بموجب المادة (9) لغياب سعر كربون مصري، يتحول التقدير النموذجي (317 مليون دولار) لعوائد أوروبية بدلاً من تمويل الصناعة المصرية.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 5 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 6: COMPETITIVE GAP MATRIX
+           ===================================================================== -->
+      <section class="slide" data-title="تحليل البدائل الموجودة والفجوة السوقية (Competitive Gap)" data-notes="نؤكد أمام الدكتور أننا لا نعيد اختراع حاسبة الكربون؛ فالحاسبات العامة موجودة، لكنها إما أوروبية باهظة باليورو وتجهل السجل البيئي المصري وقرار البلاستيك، وإما حاسبات آلية سريعة بدون تدقيق لا تقبلها جهات التحقق الأوروبية، بينما يملأ ميزان AI الفجوة بين لغة التشغيل العربية داخل المصنع ومعايير الاعتماد الدولية.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">تحليل البدائل الموجودة والفجوة السوقية (<span class="ltr">Competitive Gap</span>)</h2>
+            <p class="slide-subtitle">البيانات السعرية للمنصات الأجنبية والإقليمية مستندة إلى صفحات التسعير المعلنة لمورديها</p>
+          </div>
+          <div class="slide-badge-num">06</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="exec-table" style="font-size:11.6px;">
+            <thead>
+              <tr>
+                <th style="width:15%;">معيار المقارنة</th>
+                <th style="width:22%;">البرمجيات الأجنبية<br><span class="ltr" style="font-size:10.5px;">Carbmee, Dubrink, CBAMBOO, CarbonChain</span></th>
+                <th style="width:21%;">الأدوات والاستشارات المحلية<br><span class="ltr" style="font-size:10.5px;">Karboni, DCarbon</span></th>
+                <th style="width:19%;">البوابات الحكومية<br><span class="ltr" style="font-size:10.5px;">IDEIA, WIMS</span>، المنصة الموحدة</th>
+                <th class="th-emerald" style="width:23%;">منصة ميزان <span class="ltr">Mizan AI</span><br>(الحل المقترح)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">الجمهور واللغة</td>
+                <td>مصممة للمستورد الأوروبي ومورديه باللغات الأجنبية</td>
+                <td>استشارات مؤسسية أو حاسبات سريعة ثنائية اللغة</td>
+                <td>بوابات استقبال ورقابة حكومية مركزية فقط</td>
+                <td class="col-highlight">مزدوج (<span class="ltr">B2B + B2G</span>): تخدم المصنع والبنك والمدقق وتغذي الدولة</td>
+              </tr>
+              <tr>
+                <td class="col-key">التسعير السنوي</td>
+                <td><span class="ltr">Dubrink</span> من <strong>1,990 يورو/سنة</strong>؛ <span class="ltr">CarbonChain</span> <strong>2,500$/موقع</strong>؛ <span class="ltr">CBAMBOO</span> <strong>9–31 ألف يورو</strong></td>
+                <td><span class="ltr">Karboni</span>: <strong>29–99$/شهر</strong> و<strong>799$</strong> للتقرير السنوي الآلي (بلا اعتماد)</td>
+                <td>مجانية أو برسوم إدارية لكنها بلا ذكاء لاستخراج البيانات</td>
+                <td class="col-highlight">بالجنيه المصري: <strong>42–420 ألف جنيه/سنة</strong> حسب الفئة والاحتياج</td>
+              </tr>
+              <tr>
+                <td class="col-key">القوانين المصرية</td>
+                <td>لا تغطي قانون <strong>4/1994</strong> ولا السجل البيئي ولا قرار البلاستيك <strong>662/2025</strong></td>
+                <td>تعتمد على الجهد الاستشاري اليدوي لربط القوانين</td>
+                <td>كل منصة معزولة في مسار قانوني مستقل دون توحيد</td>
+                <td class="col-highlight">محرك <span class="ltr">GraphRAG</span> يربط <span class="ltr">CBAM</span> بقوانين <strong>4/1994</strong> و<strong>202/2020</strong> وقرار <strong>662/2025</strong></td>
+              </tr>
+              <tr>
+                <td class="col-key">التحقق والتمويل الأخضر</td>
+                <td>تركز على الإفصاح الأوروبي دون ربط مع <span class="ltr">GEFF</span> أو <span class="ltr">EPAP III</span></td>
+                <td>منفصلة آلياً عن هندسة القروض والمنح البنكية</td>
+                <td>لا تقدم ملفات ائتمان بنكية أو جدوى مالية</td>
+                <td class="col-highlight">تجهيز حزمة <span class="ltr">ISO 17029</span> وملفات ائتمان <span class="ltr">EBRD GEFF</span> و<span class="ltr">EPAP III</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 6 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 7: 5-STAKEHOLDER ECOSYSTEM
+           ===================================================================== -->
+      <section class="slide" data-title="الحل المقترح: منظومة ميزان وتكامل الأطراف الخمسة (Ecosystem)" data-notes="تقوم فلسفة المنصة على جعل الامتثال البيئي استثماراً ذا عائد مزدوج؛ فبدلاً من أن يُنظر للتسجيل الحكومي كعبء بيروقراطي، يحصل المصنع مقابل توثيق بياناته على توفير مباشر في رسوم التصدير وتأهيل أسرع للقروض الميسرة بفائدة 5% أو منح 20%.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">الحل المقترح: منظومة ميزان وتكامل الأطراف الخمسة (<span class="ltr">Ecosystem</span>)</h2>
+            <p class="slide-subtitle">ترجمة التوصية البحثية لبناء نظام <span class="ltr">MRV</span> وطني موحد بالتكامل مع المنصة الموحدة المعلنة في يونيو 2026</p>
+          </div>
+          <div class="slide-badge-num">07</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="exec-table" style="font-size:11.6px;">
+            <thead>
+              <tr>
+                <th style="width:24%;">الطرف الفاعل في المنظومة</th>
+                <th style="width:36%;">التحدي المؤسسي الذي يواجهه</th>
+                <th class="th-emerald" style="width:40%;">الدور التكاملي لمنصة ميزان الذكاء الاصطناعي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">1. المصانع والمصدّرون<br>(الكبرى والـ <span class="ltr">SMEs</span>)</td>
+                <td>غياب المدير البيئي في <strong>90%</strong> من المنشآت، وارتفاع كلفة القيم الافتراضية، وتعثر التمويل</td>
+                <td class="col-highlight">استخلاص تلقائي لبيانات الفواتير، خفض أعباء <span class="ltr">CBAM</span> بالقياس الفعلي، وحماية الامتثال المحلي</td>
+              </tr>
+              <tr>
+                <td class="col-key">2. جهات التحقق والمصادقة (<span class="ltr">VVBs</span>)</td>
+                <td>طول وقت تنظيف الملفات المتفرقة وفحص الأدلة قبل الاعتماد وفق <span class="ltr">ISO 17029</span></td>
+                <td class="col-highlight">تسليم حزمة تدقيق مسبق (<span class="ltr">Pre-Audit Dossier</span>) منقحة رقمياً ومربوطة بالمصدر لجهات مثل <span class="ltr">SSC</span> المعتمدة من <span class="ltr">EGAC</span></td>
+              </tr>
+              <tr>
+                <td class="col-key">3. الجهات الرقابية<br>(<span class="ltr">EEAA / WMRA / GOEIC / IDA</span>)</td>
+                <td>تشتت قواعد البيانات ومحدودية الربط اللحظي على <strong>96 منشأة</strong> كبرى فقط</td>
+                <td class="col-highlight">تصدير معياري لحقول المنصة الصناعية الموحدة وبوابتي <span class="ltr">WIMS</span> و<span class="ltr">IDEIA</span> دون مضاعفة الإدخال</td>
+              </tr>
+              <tr>
+                <td class="col-key">4. البنوك والممولون<br>(<span class="ltr">NBE / CIB / EBRD GEFF / EPAP III</span>)</td>
+                <td>صعوبة قياس خط الأساس والتحقق من خفض الانبعاثات قبل صرف القروض أو المنح</td>
+                <td class="col-highlight">تحويل بيانات المصنع تلقائياً إلى ملف تقييم أثر بيئي ومالي يدعم قروض <strong>5%</strong> ومنح <strong>20%</strong></td>
+              </tr>
+              <tr>
+                <td class="col-key">5. صناع السياسات والبرلمان</td>
+                <td>نقص البيانات القطاعية لحسم مشروع قانون حوكمة الكربون وآلية التسعير المحلي</td>
+                <td class="col-highlight">توفير لوحة محاكاة سياساتية مجمّعة ومجهولة الهوية لاختبار أثر السياسات قبل تشريعها</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 7 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 8: 4-ENGINE AI ARCHITECTURE & ZERO-LLM ARITHMETIC
+           ===================================================================== -->
+      <section class="slide" data-title="البنية التقنية للذكاء الاصطناعي: أربعة محركات هندسية منضبطة" data-notes="هذه الشريحة هي قلب الجانب الهندسي للعرض؛ فعندما يسأل الدكتور لماذا نحتاج GraphRAG وقواعد حتمية بدلاً من نماذج الدردشة العامة، تكون الإجابة جاهزة: لأن القانون والضريبة الكربونية لا يقبلان الاحتمال اللغوي، وفصل طبقة الفهم اللغوي عن طبقة الحساب الحتمي يجمع مرونة الذكاء الاصطناعي بدقة المحاسبة القانونية.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">البنية التقنية للذكاء الاصطناعي: أربعة محركات هندسية منضبطة</h2>
+            <p class="slide-subtitle">هندسة تفصل فصلاً صارماً بين الفهم اللغوي بالذكاء الاصطناعي وبين المحاسبة الرياضية الحتمية</p>
+          </div>
+          <div class="slide-badge-num">08</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2" style="flex:1;">
+            <div class="engine-card">
+              <div class="engine-head emerald">
+                <span>1. محرك الاستيعاب وكشف الشذوذ</span>
+                <span class="ltr">Multimodal MRV</span>
+              </div>
+              <div class="engine-body">
+                <ul>
+                  <li>نماذج <span class="ltr">Vision-Language OCR</span> لقراءة فواتير الكهرباء والغاز والسولار العربية والإنجليزية.</li>
+                  <li>واجهات ربط مع أنظمة <span class="ltr">ERP</span> وملفات <span class="ltr">CSV</span> وأجهزة <span class="ltr">CEMS</span> وتحويلها لسلاسل نشاط موثقة.</li>
+                  <li>خوارزمية <span class="ltr">Isolation Forest</span> وموازين الكتلة لكشف الفجوات والقيم الشاذة قبل المدقق.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <div class="engine-head">
+                <span>2. محرك الذكاء التنظيمي</span>
+                <span class="ltr">Cross-Law GraphRAG</span>
+              </div>
+              <div class="engine-body">
+                <ul>
+                  <li>رسم بياني معرفي يربط القوانين المصرية ولوائح <span class="ltr">CBAM</span> برموز <span class="ltr">CN</span> (8 أرقام) وفئات قرار البلاستيك السبعة.</li>
+                  <li>طبقة قواعد حتمية تمنع برمجياً خلط أرصدة <span class="ltr">EGCX</span> الطوعية بإعفاءات <span class="ltr">CBAM</span> الإلزامية.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <div class="engine-head gold">
+                <span>3. محرك التنبؤ والتمويل الأخضر</span>
+                <span class="ltr">Abatement &amp; Finance AI</span>
+              </div>
+              <div class="engine-body">
+                <ul>
+                  <li>نمذجة مسارات أسعار <span class="ltr">EU ETS</span> وتآكل الحصص المجانية سنوياً حتى عام <strong>2034</strong>.</li>
+                  <li>ترتيب تدخلات كفاءة الطاقة وفق الكلفة الحدية (<span class="ltr">MAC</span>) وتوليد ملف ائتمان <span class="ltr">GEFF / EPAP III</span>.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <div class="engine-head emerald">
+                <span>4. التوأم الرقمي للسياسات</span>
+                <span class="ltr">B2G Policy Sandbox</span>
+              </div>
+              <div class="engine-body">
+                <ul>
+                  <li>تجميع إحصائي مجهول الهوية يحفظ سرية بيانات المصانع الفردية بالمناطق الصناعية.</li>
+                  <li>محاكاة أثر ضريبة الكربون المحلية وحساب الحصيلة المستردة محلياً تحت <strong>المادة (9)</strong> من <span class="ltr">CBAM</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout navy-banner">
+            <strong style="color:#FBBF24;">الضمانة الهندسية (<span class="ltr">Zero-LLM Arithmetic</span>):</strong> يُحظر تماماً تفويض الحسابات الضريبية أو الانبعاثية لنماذج اللغة الكبيرة؛ يقتصر دور <span class="ltr">LLM</span> على القراءة والاستدعاء النصي مع الإحالة برقم المادة القانونية، وتُجرى الحسابات داخل دوال رياضية حتمية مطابقة للوائح <span class="ltr">(EU) 2025/2620</span> و<span class="ltr">2026/1740</span> مع اشتراط التحقق البشري <span class="ltr">ISO 17029</span>.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 8 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 9: END-TO-END 5-STEP WORKFLOW
+           ===================================================================== -->
+      <section class="slide" data-title="مسار التشغيل المتكامل والمخرجات المؤتمتة (5 خطوات)" data-notes="الميزة الجوهرية في هذا التدفق هي مبدأ اجمع البيانات مرة واحدة وامتثل في كل الاتجاهات؛ ما يقضي على ازدواجية الإبلاغ بين وزارة الصناعة وجهاز شؤون البيئة وجهاز المخلفات والمستورد الأوروبي.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">مسار التشغيل المتكامل والمخرجات المؤتمتة (<span class="ltr">End-to-End Workflow</span>)</h2>
+            <p class="slide-subtitle">تطبيق مبدأ <strong>«اجمع البيانات مرة واحدة وامتثل في كل الاتجاهات»</strong> لاختصار أسابيع العمل اليدوي إلى ساعات</p>
+          </div>
+          <div class="slide-badge-num">09</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-5" style="flex:1; align-items:stretch;">
+            <div class="step-card">
+              <div class="step-num">1</div>
+              <div class="step-title">الإدخال متعدد القنوات</div>
+              <div class="step-desc">رفع فواتير الكهرباء والغاز والسولار والإنتاج بالعربية والإنجليزية أو الربط مع <span class="ltr">ERP</span> و<span class="ltr">CEMS</span> بواجهة مبسطة.</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num emerald">2</div>
+              <div class="step-title">التنظيف وكشف الشذوذ</div>
+              <div class="step-desc">استخراج الكميات عبر <span class="ltr">OCR</span> وفحص الاتساق الفيزيائي بين الطاقة والإنتاج وإصدار تقرير النواقص فوراً.</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num">3</div>
+              <div class="step-title">التصنيف والحساب الحتمي</div>
+              <div class="step-desc">إسناد المنتج لرمز <span class="ltr">CN</span> أو فئات البلاستيك وحساب الانبعاثات المباشرة وغير المباشرة بدوال حتمية معتمدة.</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num emerald">4</div>
+              <div class="step-title">توليد 4 حزم امتثال</div>
+              <div class="step-desc">ملف بوابة <span class="ltr">CBAM</span>، وحقول المنصة الموحدة وسجل <strong>4/1994</strong>، وإقرار <span class="ltr">WMRA</span> ربع السنوي، وحزمة المدقق <span class="ltr">VVB</span>.</div>
+            </div>
+
+            <div class="step-card">
+              <div class="step-num gold">5</div>
+              <div class="step-title">التحويل للتمويل الأخضر</div>
+              <div class="step-desc">تحويل البؤر الكربونية لمقترح ترشيد طاقة مربوط بشروط قروض <span class="ltr">GEFF</span> أو منحة <strong>20%</strong> بـ <span class="ltr">EPAP III</span>.</div>
+            </div>
+          </div>
+
+          <div class="callout emerald" style="text-align:center;">
+            <strong>الأثر التشغيلي وحفظ الأدلة:</strong> القضاء التام على ازدواجية الإدخال بين وزارة الصناعة وجهاز شؤون البيئة وجهاز المخلفات والمستورد الأوروبي — مع الاحتفاظ بسجل تدقيق رقمي موثق لمدة <strong>4 سنوات</strong> وفق <strong>المادة (8)</strong> من <span class="ltr">CBAM</span>.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 9 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 10: QUANTITATIVE UREA CASE STUDY
+           ===================================================================== -->
+      <section class="slide" data-title="دراسة حالة كمية: محاكاة أثر التوثيق الدقيق على مُصدِّر يوريا مصري" data-notes="توضح هذه المعادلة للدكتور لماذا يعد استثمار المصنع في قياس بياناته الدقيقة عبر ميزان AI أولوية مالية فورية؛ فكل طن انبعاثات زائفة في القيم الافتراضية يدفع عنه المصنع 82.32 يورو بالكامل على الهامش غير المحمي بالمعيار المرجعي.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">دراسة حالة كمية: محاكاة أثر التوثيق الدقيق على مُصدِّر يوريا مصري (<span class="ltr">CN 3102 10 19</span>)</h2>
+            <p class="slide-subtitle">حساب وفق سعر <span class="ltr">Q3 2026</span> الرسمي (<strong>82.32 يورو/طن</strong>) | القياس الفعلي (<span class="ltr">1.15 tCO2e/t</span>) فرضية محاكاة توضيحية</p>
+          </div>
+          <div class="slide-badge-num">10</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="callout emerald" style="text-align:center; padding:8px 14px; font-weight:700;">
+            المعادلة الرسمية: &nbsp;
+            <span class="ltr" style="color:#0F2942;">Certificates/t = Attributed Emissions − (97.5% × 0.902 = 0.87945)</span>
+            &nbsp;|&nbsp; السعر المرجعي <span class="ltr">Q3 2026</span>: <strong>82.32 يورو/طن</strong>
+          </div>
+
+          <table class="exec-table" style="font-size:11.6px;">
+            <thead>
+              <tr>
+                <th style="width:28%;">بند الحساب (يوريا &gt; 45% نيتروجين)</th>
+                <th style="width:24%;">القيمة الافتراضية لمصر (رسمي 2026)</th>
+                <th style="width:24%;">القياس الفعلي <span class="ltr">Mizan AI</span> (محاكاة 1.15)</th>
+                <th class="th-emerald" style="width:24%;">الأثر المقارن والوفر المالي</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">الانبعاثات المنسوبة للطن (<span class="ltr">tCO2e/t</span>)</td>
+                <td><strong>1.4039</strong> (افتراضي 1.390 + زيادة 1%)</td>
+                <td><strong>1.1500</strong> (أقل بنحو <strong>18.1%</strong> في المحاكاة)</td>
+                <td class="col-highlight">خفض نسبي متواضع في الكثافة المعلنة</td>
+              </tr>
+              <tr>
+                <td class="col-key">خصم الحصص المجانية في 2026</td>
+                <td><strong>−0.87945</strong></td>
+                <td><strong>−0.87945</strong></td>
+                <td class="col-highlight">تُخصم الحصة كاملة عند المعيار (0.902)</td>
+              </tr>
+              <tr>
+                <td class="col-key">صافي الشهادات المطلوبة لكل طن</td>
+                <td><strong>0.52445</strong> شهادة/طن</td>
+                <td><strong>0.27055</strong> شهادة/طن</td>
+                <td class="col-highlight">تراجع بمقدار <strong>0.2539</strong> شهادة لكل طن</td>
+              </tr>
+              <tr>
+                <td class="col-key">الكلفة الكربونية للطن (82.32 يورو)</td>
+                <td><strong>43.17 يورو/طن</strong></td>
+                <td><strong>22.27 يورو/طن</strong></td>
+                <td class="col-highlight">وفر <strong>20.90 يورو/طن</strong> (تخفيض الضريبة <strong>48.4%</strong>)</td>
+              </tr>
+              <tr class="row-total">
+                <td>الفاتورة السنوية لمصدّر (50,000 طن/سنة)</td>
+                <td>2,158,636 يورو/سنة</td>
+                <td>1,113,584 يورو/سنة</td>
+                <td>وفر سنوي إجمالي: <strong>1,045,052 يورو</strong></td>
+              </tr>
+              <tr>
+                <td class="col-key">عائد مصدّر أصغر (10,000 طن/سنة)</td>
+                <td>431,727 يورو/سنة</td>
+                <td>وفر <strong>209,000 يورو</strong> مقابل باقة <span class="ltr">Pro</span> (~2,667 يورو)</td>
+                <td class="col-highlight">عائد إجمالي مقدّر <strong>78.4 ضعفاً</strong> (قبل أتعاب المدقق)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout">
+            <strong>البصيرة الرياضية الحاسمة:</strong> يتوقف الإعفاء المجاني عند المعيار الأوروبي (<strong>0.902</strong>)، وكل انبعاث فوقه يُدفع كاملاً بسعر <strong>82.32 يورو/طن</strong>؛ لذا فإن إثبات انخفاض الانبعاثات بنسبة <strong>18.1%</strong> يقتطع مباشرة من الشريحة الخاضعة للرسم الكامل ويخفض الضريبة بنسبة <strong>48.4%</strong>.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 10 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 11: B2G POLICY DIGITAL TWIN & SANDBOX
+           ===================================================================== -->
+      <section class="slide" data-title="البُعد السياساتي الحكومي: التوأم الرقمي والبيئة التجريبية (B2G Sandbox)" data-notes="يجسد هذا الجدول البُعد الوطني للفكرة أمام اللجنة: فالحكومة المصرية تمتلك الآن منصات استقبال وتشريعات قيد التشكيل، وما ينقصها هو المترجم الذكي الذي يربط المصانع المتفرقة بهذه البوابات ويحوّل البيانات الخام إلى قرارات سياساتية محاكاةً وقياساً.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">البُعد السياساتي الحكومي: التوأم الرقمي والبيئة التجريبية (<span class="ltr">B2G Sandbox</span>)</h2>
+            <p class="slide-subtitle">كيف يرتقي المشروع من أداة امتثال للشركات إلى بنية استخباراتية تخدم متخذ القرار والبرلمان في ملفات 2026</p>
+          </div>
+          <div class="slide-badge-num">11</div>
+        </div>
+
+        <div class="slide-body">
+          <table class="exec-table" style="font-size:11.8px;">
+            <thead>
+              <tr>
+                <th style="width:26%;">الملف السياساتي الوطني (2026)</th>
+                <th style="width:34%;">الفجوة أو الجدل التشريعي القائم</th>
+                <th class="th-emerald" style="width:40%;">مساهمة التوأم الرقمي في منصة <span class="ltr">Mizan AI</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">1. مشروع قانون حوكمة الكربون<br>(بتوقيع &gt; عُشر النواب، يوليو 2026)</td>
+                <td>استمرار الجدل بين إصدار قانون مستقل أم دمجه في قانون <strong>4/1994</strong>، وتحديد الجهة القائدة وآلية التسعير</td>
+                <td class="col-highlight">محاكاة قطاعية للعوائد المستردة محلياً تحت <strong>المادة (9)</strong> من <span class="ltr">CBAM</span> وموازنة أثرها على الصناعات المحلية غير المصدّرة قبل الإقرار</td>
+              </tr>
+              <tr>
+                <td class="col-key">2. المنصة الموحدة للبيانات البيئية<br>(يونيو 2026) وبروتوكول <span class="ltr">GOEIC–EEAA</span></td>
+                <td>حاجة المنصة المركزية لبيانات مصانع دقيقة ومحدثة دون فجوات قياس لدى الـ <span class="ltr">SMEs</span></td>
+                <td class="col-highlight">توحيد معايير الإدخال من مستوى الفواتير وتزويد المنصة الحكومية وجهات الاعتماد (<span class="ltr">EGAC</span>) بمؤشرات عالية الموثوقية</td>
+              </tr>
+              <tr>
+                <td class="col-key">3. تفعيل قرار المسؤولية الممتدة <strong>662/2025</strong><br>لأكياس التسوق البلاستيكية</td>
+                <td>مراقبة التزام المنتجين والمستوردين بالإقرار ربع السنوي وسداد <strong>37.5 جنيه/كجم</strong> وإعداد تقرير مجلس الوزراء</td>
+                <td class="col-highlight">مطابقة ذكية بين كميات البوليمرات والإقرارات الفصلية في <span class="ltr">WIMS</span> لرصد التهرب وتقييم التحول للبدائل القابلة للتحلل الحيوي</td>
+              </tr>
+              <tr>
+                <td class="col-key">4. التكامل المنضبط مع بورصة المناخ<br>المصرية (<span class="ltr">EGCX</span>)</td>
+                <td>رغم تسجيل <strong>27–34 مشروعاً</strong>، يوجد خطر غرامات إذا خلط المصدّرون بين السوق الطوعي والحدودي</td>
+                <td class="col-highlight">توجيه المشروعات المؤهلة لتوليد أرصدة طوعية نحو <span class="ltr">EGCX</span> لتمويل الخفض، مع منع خلطها محاسبياً بشهادات <span class="ltr">CBAM</span> الإلزامية</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 11 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 12: 3-YEAR FINANCIAL MODEL & UNIT ECONOMICS
+           ===================================================================== -->
+      <section class="slide" data-title="النموذج المالي واقتصاديات الوحدة: سيناريو تحفظي لثلاث سنوات" data-notes="إظهار خسارة تشغيلية طبيعية في السنة الأولى (-892 ألف جنيه) مع تجاوز نقطة التعادل التراكمية مطلع السنة الثالثة يعطي اللجنة الأكاديمية ثقة كبيرة في أن الافتراضات المالية تراعي تكاليف الفريق الهندسي وتحديثات التشريع ومبيعات الشركات B2B دون تهوين.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">النموذج المالي واقتصاديات الوحدة: سيناريو تحفظي لثلاث سنوات</h2>
+            <p class="slide-subtitle">نموذج جدوى تحفظي (<span class="ltr">CAPEX</span>: 650 ألف جنيه، <span class="ltr">COGS</span>: 20%، تسرب: 12%، <span class="ltr">CAC</span>: 28 ألف جنيه، عمر العميل: 3.5 سنوات)</p>
+          </div>
+          <div class="slide-badge-num">12</div>
+        </div>
+
+        <div class="slide-body">
+          <div style="display:flex; gap:16px; flex:1;">
+            <!-- Right: Financial Table -->
+            <div style="flex:1.3;">
+              <table class="exec-table" style="height:100%; font-size:11.2px;">
+                <thead>
+                  <tr>
+                    <th style="width:34%;">البند المالي والتشغيلي (جنيه مصري)</th>
+                    <th style="width:22%;">السنة الأولى (<span class="ltr">Y1</span>)</th>
+                    <th style="width:22%;">السنة الثانية (<span class="ltr">Y2</span>)</th>
+                    <th class="th-emerald" style="width:22%;">السنة الثالثة (<span class="ltr">Y3</span>)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-key">قاعدة العملاء (إجمالي / جدد)</td>
+                    <td><strong>31</strong> (31 جديداً)</td>
+                    <td><strong>101</strong> (74 جديداً)</td>
+                    <td class="col-highlight"><strong>235</strong> (147 جديداً)</td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">ملفات التدقيق المسبق (45 ألف/ملف)</td>
+                    <td><strong>6</strong> (270,000 ج)</td>
+                    <td><strong>22</strong> (990,000 ج)</td>
+                    <td class="col-highlight"><strong>55</strong> (2,475,000 ج)</td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">إجمالي الإيرادات</td>
+                    <td><strong>2,970,000</strong></td>
+                    <td><strong>10,008,000</strong></td>
+                    <td class="col-highlight"><strong>23,775,000</strong></td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">مجمل الربح (هامش <strong>80%</strong>)</td>
+                    <td>2,376,000</td>
+                    <td>8,006,400</td>
+                    <td class="col-highlight">19,020,000</td>
+                  </tr>
+                  <tr>
+                    <td class="col-key">صافي <span class="ltr">EBITDA</span> (الهامش)</td>
+                    <td style="color:#B45309; font-weight:700;">−892,000 (−30.0%)</td>
+                    <td style="color:#0D7C66; font-weight:700;">+1,134,400 (+11.3%)</td>
+                    <td class="col-highlight">+6,704,000 (+28.2%)</td>
+                  </tr>
+                  <tr class="row-total">
+                    <td>التدفق النقدي التراكمي</td>
+                    <td>−1,542,000</td>
+                    <td>−407,600</td>
+                    <td>+6,296,400 (تعادل مطلع <span class="ltr">Y3</span>)</td>
+                  </tr>
+                  <tr>
+                    <td class="col-key"><span class="ltr">LTV:CAC</span> / فترة الاسترداد</td>
+                    <td><span class="ltr">8.7x</span> / 4.8 شهور</td>
+                    <td><span class="ltr">8.9x</span> / 4.7 شهور</td>
+                    <td class="col-highlight"><span class="ltr">9.1x</span> / 4.6 شهور</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Left: Inline SVG Grouped Bar Chart -->
+            <div style="flex:1; background:#FFFFFF; border:1px solid var(--border); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; justify-content:space-between;">
+              <div style="font-size:13px; font-weight:800; color:var(--navy); text-align:center;">
+                تطور الإيرادات وصافي <span class="ltr">EBITDA</span> (مليون جنيه مصري)
+              </div>
+              <svg viewBox="0 0 460 225" style="width:100%; height:200px;" aria-label="مخطط تطور الإيرادات والأرباح لثلاث سنوات">
+                <!-- Gridlines (0 line at y=165, max 25M at y=25 -> 5.6px per 1M) -->
+                <line x1="50" y1="25" x2="435" y2="25" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="50" y1="72" x2="435" y2="72" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="50" y1="118" x2="435" y2="118" stroke="#E2E8F0" stroke-width="1"></line>
+                <line x1="50" y1="165" x2="435" y2="165" stroke="#475569" stroke-width="1.5"></line>
+                <line x1="50" y1="193" x2="435" y2="193" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3,3"></line>
+
+                <!-- Y Labels -->
+                <text x="44" y="29" text-anchor="end" font-size="10.5" fill="#64748B" font-family="Segoe UI">25M</text>
+                <text x="44" y="76" text-anchor="end" font-size="10.5" fill="#64748B" font-family="Segoe UI">16.6M</text>
+                <text x="44" y="122" text-anchor="end" font-size="10.5" fill="#64748B" font-family="Segoe UI">8.3M</text>
+                <text x="44" y="169" text-anchor="end" font-size="10.5" fill="#1E293B" font-weight="700" font-family="Segoe UI">0</text>
+                <text x="44" y="196" text-anchor="end" font-size="10.5" fill="#B45309" font-family="Segoe UI">-5M</text>
+
+                <!-- RTL Order: Right = Y1, Middle = Y2, Left = Y3 -->
+                <!-- Y1: Rev 2.97M (h=16.6), EBITDA -0.89M (h=5.5 below 165) -->
+                <rect x="366" y="148.4" width="34" height="16.6" rx="4" fill="#0F2942"></rect>
+                <text x="383" y="142" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F2942" font-family="Segoe UI">2.97</text>
+                <rect x="328" y="165" width="34" height="8" rx="3" fill="#D97706"></rect>
+                <text x="345" y="185" text-anchor="middle" font-size="10.5" font-weight="800" fill="#B45309" font-family="Segoe UI">-0.89</text>
+                <text x="364" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B" font-family="Cairo">السنة 1 (Y1)</text>
+
+                <!-- Y2: Rev 10.01M (h=56), EBITDA +1.13M (h=6.5) -->
+                <rect x="246" y="109" width="34" height="56" rx="4" fill="#0F2942"></rect>
+                <text x="263" y="102" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F2942" font-family="Segoe UI">10.01</text>
+                <rect x="208" y="157" width="34" height="8" rx="3" fill="#0D7C66"></rect>
+                <text x="225" y="150" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0D7C66" font-family="Segoe UI">+1.13</text>
+                <text x="244" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B" font-family="Cairo">السنة 2 (Y2)</text>
+
+                <!-- Y3: Rev 23.78M (h=133.2), EBITDA +6.70M (h=37.5) -->
+                <rect x="126" y="31.8" width="34" height="133.2" rx="4" fill="#0F2942"></rect>
+                <text x="143" y="25" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0F2942" font-family="Segoe UI">23.78</text>
+                <rect x="88" y="127.5" width="34" height="37.5" rx="4" fill="#0D7C66"></rect>
+                <text x="105" y="121" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0D7C66" font-family="Segoe UI">+6.70</text>
+                <text x="124" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1E293B" font-family="Cairo">السنة 3 (Y3)</text>
+              </svg>
+              <div style="display:flex; justify-content:center; gap:18px; font-size:11px; font-weight:700;">
+                <span><span style="display:inline-block;width:10px;height:10px;background:#0F2942;border-radius:2px;margin-left:4px;"></span>الإيرادات</span>
+                <span><span style="display:inline-block;width:10px;height:10px;background:#0D7C66;border-radius:2px;margin-left:4px;"></span><span class="ltr">EBITDA</span> موجب</span>
+                <span><span style="display:inline-block;width:10px;height:10px;background:#D97706;border-radius:2px;margin-left:4px;"></span><span class="ltr">EBITDA</span> سالب</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout emerald" style="font-size:11.6px;">
+            <strong>باقات التسعير بالجنيه المصري:</strong>
+            باقة <span class="ltr">SME</span> محلي: <strong>42,000 ج/سنة</strong> (3,500 ج/شهر) &nbsp;|&nbsp;
+            باقة <span class="ltr">CBAM Pro</span>: <strong>144,000 ج/سنة</strong> (12,000 ج/شهر) &nbsp;|&nbsp;
+            باقة المؤسسات والبنوك و<span class="ltr">B2G</span>: <strong>420,000 ج/سنة</strong> (35,000 ج/شهر) + تدقيق مسبق <strong>45,000 ج/ملف</strong>.<br>
+            <strong>تحليل الحساسية:</strong> في السيناريو التوسعي المتفائل (<strong>319 عميلاً</strong> في <span class="ltr">Y3</span> وتكلفة متغيرة 14%) تصل الإيرادات إلى <strong>31.305 مليون جنيه</strong> بهامش <span class="ltr">EBITDA</span> <strong>54.6%</strong> وتدفق تراكمي <strong>23.65 مليون جنيه</strong>.
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 12 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 13: 12-MONTH ROADMAP & RISK MITIGATION
+           ===================================================================== -->
+      <section class="slide" data-title="خارطة طريق التنفيذ التجريبي وإدارة المخاطر (12 شهراً)" data-notes="يعالج هذا الجدول مسبقاً أهم الهواجس التطبيقية التي تثيرها اللجان العلمية في مصر، خاصة ما يتعلق بسرية بيانات المصانع واستقرار المعادلات التنظيمية.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">خارطة طريق التنفيذ التجريبي وإدارة المخاطر (12 شهراً)</h2>
+            <p class="slide-subtitle">خطة تحقق ميداني مرحلية لمعالجة المخاطر الهندسية والقانونية والتجارية</p>
+          </div>
+          <div class="slide-badge-num">13</div>
+        </div>
+
+        <div class="slide-body">
+          <!-- Top 4 Quarter Cards -->
+          <div class="grid-4">
+            <div class="engine-card">
+              <div class="engine-head"><span>الأشهر 1–3: البنية المعرفية</span></div>
+              <div class="engine-body" style="font-size:11.2px;">
+                بناء <span class="ltr">GraphRAG</span> لقوانين <strong>4/1994</strong> و<strong>202/2020</strong> وقرار <strong>662/2025</strong> ولوائح <span class="ltr">CBAM</span>، وتدريب <span class="ltr">OCR</span> مع معيار أمن المعلومات <span class="ltr">ISO 27001</span>.
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <div class="engine-head emerald"><span>الأشهر 4–6: التجربة الميدانية</span></div>
+              <div class="engine-body" style="font-size:11.2px;">
+                تطبيق تجريبي (<span class="ltr">Pilot</span>) مع <strong>5–10 مصانع</strong> مصدرة بالأسمدة والكيماويات والحديد ومعايرة المخرجات مع جهة تحقق معتمدة من <span class="ltr">EGAC</span>.
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <div class="engine-head"><span>الأشهر 7–9: التمويل والبوابات</span></div>
+              <div class="engine-body" style="font-size:11.2px;">
+                أتمتة ملفات الائتمان الأخضر لـ <span class="ltr">GEFF</span> و<span class="ltr">EPAP III</span>، ومواءمة التصدير المعياري مع حقول المنصة الصناعية الموحدة.
+              </div>
+            </div>
+
+            <div class="engine-card">
+              <div class="engine-head gold"><span>الأشهر 10–12: بيئة السياسات</span></div>
+              <div class="engine-body" style="font-size:11.2px;">
+                تشغيل التوأم الرقمي <span class="ltr">B2G</span> مجهول الهوية لدعم نقاشات قانون حوكمة الكربون وتقييم فعالية قرار الأكياس البلاستيكية.
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Risk Mitigation Table -->
+          <table class="exec-table" style="font-size:11.5px;">
+            <thead>
+              <tr>
+                <th style="width:30%;">الخطر التشغيلي أو الأكاديمي</th>
+                <th style="width:14%;">مستوى الخطورة</th>
+                <th class="th-emerald" style="width:56%;">آلية المعالجة الهندسية والتنظيمية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">أخطاء نماذج اللغة (<span class="ltr">Hallucinations</span>) في الضرائب والقانون</td>
+                <td style="color:#B45309; font-weight:800;">خطر حرج</td>
+                <td class="col-highlight">حظر الحسابات داخل <span class="ltr">LLM</span> تماماً (<span class="ltr">Zero-LLM Arithmetic</span>) وإلزام الاستدعاء برقم المادة التشريعية والمراجعة البشرية</td>
+              </tr>
+              <tr>
+                <td class="col-key">تحفظ المصانع على مشاركة بيانات الإنتاج والطاقة السرية</td>
+                <td style="color:#B45309; font-weight:800;">خطر مرتفع</td>
+                <td class="col-highlight">التشفير التام وإتاحة الاستضافة السحابية داخل مصر (<span class="ltr">Local Cloud / On-Premise</span>) مع تجميع مجهول الهوية للوحات السياسات</td>
+              </tr>
+              <tr>
+                <td class="col-key">التعديلات المتلاحقة في لوائح <span class="ltr">CBAM</span> أو القوانين المصرية</td>
+                <td style="color:#0F2942; font-weight:700;">متوسط – مرتفع</td>
+                <td class="col-highlight">فصل طبقة القواعد والمعاملات (<span class="ltr">Decoupled Rule Engine</span>) لتحديث أي رسم أو معامل دون تعديل نواة النظام</td>
+              </tr>
+              <tr>
+                <td class="col-key">رداءة الفواتير الورقية أو غياب العدادات الفرعية بالـ <span class="ltr">SMEs</span></td>
+                <td style="color:#B45309; font-weight:800;">خطر مرتفع</td>
+                <td class="col-highlight">التدرج من فواتير المرافق الشهرية نحو العدادات الذكية، وتقديم خطط ترشيد منخفضة الكلفة (إضاءة، كهرباء، طاقة شمسية)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 13 من 14</span>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SLIDE 14: CONCLUSION & DEFENSE Q&A
+           ===================================================================== -->
+      <section class="slide" data-title="الخاتمة وأهم أسئلة المناقشة المتوقعة من الدكتور (Defense Q&amp;A)" data-notes="يُختتم العرض بطلب توجيه الأستاذ الدكتور حول تحديد القطاع الأنسب للبدء به في دراسة الحالة التطبيقية للبحث: إما قطاع الأسمدة والكيماويات لتوفر قيم مرجعية واضحة ومباشرة في اللوائح الأوروبية، أو قطاع الحديد والصلب بوصفه القطاع الأعلى تعرضاً بأعباء مقدرة تبلغ 236 مليون دولار.">
+        <div class="top-bar"></div>
+        <div class="slide-header">
+          <div class="header-titles">
+            <h2 class="slide-title">الخاتمة وأهم أسئلة المناقشة المتوقعة من الدكتور (<span class="ltr">Defense Q&amp;A</span>)</h2>
+            <p class="slide-subtitle">الخلاصة التنفيذية والردود المحكمة المسنودة بالأدلة التنظيمية والإحصائية</p>
+          </div>
+          <div class="slide-badge-num">14</div>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="kpi-card navy">
+              <div class="kpi-value" style="font-size:17px;">قيمة علمية وهندسية</div>
+              <div class="kpi-title">سد فجوة البيانات بـ 455 شركة</div>
+              <div class="kpi-desc">دمج <span class="ltr">Multimodal OCR</span> مع <span class="ltr">GraphRAG</span> وفصل الفهم اللغوي عن الحساب الحتمي</div>
+            </div>
+            <div class="kpi-card mint-bg">
+              <div class="kpi-value green-txt" style="font-size:17px;">جدوى اقتصادية للمصانع</div>
+              <div class="kpi-title">توفير محاكى 48.4% في <span class="ltr">CBAM</span></div>
+              <div class="kpi-desc">حماية تنافسية الصادرات وتأهيل الشركات لقروض <strong>5%</strong> ومنح <strong>20%</strong></div>
+            </div>
+            <div class="kpi-card amber">
+              <div class="kpi-value" style="font-size:17px;">أثر وطني وسياساتي</div>
+              <div class="kpi-title">توأم رقمي للسياسات (<span class="ltr">B2G</span>)</div>
+              <div class="kpi-desc">حماية الحصيلة الكربونية داخل مصر بدل تسربها للخزانة الأوروبية</div>
+            </div>
+          </div>
+
+          <table class="exec-table" style="font-size:11.2px;">
+            <thead>
+              <tr>
+                <th style="width:35%;">السؤال المتوقع من الدكتور</th>
+                <th class="th-emerald" style="width:65%;">الإجابة النموذجية المسنودة بالأدلة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-key">1. هل يغني الذكاء الاصطناعي عن المراجعين الدوليين لإصدار شهادة <span class="ltr">CBAM</span>؟</td>
+                <td class="col-highlight">لا؛ تشترط اللائحة الأوروبية منذ يناير 2026 تحققاً بشرياً من جهة معتمدة <span class="ltr">ISO 17029</span>. دور <span class="ltr">Mizan AI</span> هو بناء الجاهزية التحضيرية (<span class="ltr">Pre-Audit</span>) واختصار أسابيع تجميع الفواتير وكشف الأخطاء إلى ساعات قبل وصول المدقق.</td>
+              </tr>
+              <tr>
+                <td class="col-key">2. ما الإضافة الجديدة مع وجود «المنصة الموحدة للبيانات» وبورصة <span class="ltr">EGCX</span>؟</td>
+                <td class="col-highlight">المنصة الحكومية (يونيو 2026) منصة استقبال ورقابة مركزية تتطلب بيانات جاهزة من المصانع، و<span class="ltr">EGCX</span> سوق طوعي لا تُخصم شهاداته من رسوم <span class="ltr">CBAM</span>. مشروعنا يبني البيانات داخل المصنع ليغذي هذه البوابات دون خلط قانوني.</td>
+              </tr>
+              <tr>
+                <td class="col-key">3. كيف يتحمل مصنع صغير مقيد تمويلياً تكلفة الاشتراك بالمنصة؟</td>
+                <td class="col-highlight">بتسعير محلي ميسر (<strong>3,500 جنيه/شهر</strong> للـ <span class="ltr">SME</span>) مقارنة بآلاف اليوروهات في البرمجيات الأجنبية، والأهم أن المنصة تؤهل المصنع بمستندات فنية للحصول على قروض <strong>5%</strong> أو منحة <strong>20%</strong> في برنامج <span class="ltr">EPAP III</span>.</td>
+              </tr>
+              <tr>
+                <td class="col-key">4. ماذا لو تأخر البرلمان في إقرار مشروع قانون حوكمة الكربون؟</td>
+                <td class="col-highlight">لا يتوقف الطلب؛ لأن المحركين الإلزاميين ساريان اليوم بالفعل: التطبيق النهائي لـ <span class="ltr">CBAM</span> منذ يناير 2026، ورسوم البلاستيك <strong>37.5 جنيه/كجم</strong> في قرار <strong>662/2025</strong> وقانوني <strong>4/1994</strong> و<strong>202/2020</strong>، والتوأم الرقمي ميزة توسع إضافية فور صدوره.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="callout navy-banner" style="padding:8px 14px; text-align:center;">
+            <strong style="color:#FBBF24;">سؤال ختامي لتوجيه الأستاذ الدكتور:</strong> أي القطاعين ترى سيادتكم أنسب للبدء به في دراسة الحالة التطبيقية للبحث:
+            <strong>قطاع الأسمدة والكيماويات</strong> (لتوفر قيم مرجعية مباشرة في اللوائح الأوروبية)، أم <strong>قطاع الحديد والصلب</strong> (بوصفه القطاع الأعلى تعرضاً بأعباء <strong>236 مليون دولار</strong>)؟
+          </div>
+        </div>
+
+        <div class="slide-footer">
+          <span>منصة ميزان الذكاء الاصطناعي (<span class="ltr">Mizan AI</span>) | <span class="ltr">PPIS</span> — كلية التجارة، جامعة أسيوط</span>
+          <span>شريحة 14 من 14</span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Collapsible Speaker Notes Panel -->
+  <aside class="notes-drawer" id="notesDrawer">
+    <span class="notes-label">ملاحظات المتحدث (للمناقشة أمام الدكتور):</span>
+    <span id="notesContent">يبدأ العرض بتوضيح أن الفكرة المختارة لا تقتصر على بناء نموذج ذكاء اصطناعي لرصد ملوث فيزيائي منفرد، بل تعالج البنية التنظيمية والمالية والبياناتية التي تتحكم في نفاذ الصادرات المصرية إلى أوروبا وتصنع الفارق بين مجرد إصدار تشريع بيئي وبين تنفيذه الفعلي على أرض الواقع.</span>
+  </aside>
+
+  <!-- Slide Overview Grid Modal -->
+  <div class="modal-backdrop" id="overviewModal" role="dialog" aria-modal="true" aria-label="نظرة عامة على الشرائح">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <strong style="font-size:15px;">نظرة عامة على شرائح العرض التقديمي (14 شريحة)</strong>
+        <button id="closeOverviewBtn" class="btn">إغلاق ✕</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"><div class="overview-item current" data-index="0"><div class="overview-num">شريحة 1 من 14</div><div class="overview-title">الغلاف: منصة ميزان الذكاء الاصطناعي (Mizan AI)</div></div><div class="overview-item" data-index="1"><div class="overview-num">شريحة 2 من 14</div><div class="overview-title">الملخص التنفيذي: لماذا تختلف الفكرة عن المشاريع المعتادة؟</div></div><div class="overview-item" data-index="2"><div class="overview-num">شريحة 3 من 14</div><div class="overview-title">تشخيص الأزمة السياساتية المزدوجة في مصر (2025–2026)</div></div><div class="overview-item" data-index="3"><div class="overview-num">شريحة 4 من 14</div><div class="overview-title">الدليل الأكاديمي والإمبريقي: المشكلة ليست في الكربون بل في البيانات</div></div><div class="overview-item" data-index="4"><div class="overview-num">شريحة 5 من 14</div><div class="overview-title">التعرض القطاعي لصادرات مصر لـ CBAM والمفارقة السياساتية</div></div><div class="overview-item" data-index="5"><div class="overview-num">شريحة 6 من 14</div><div class="overview-title">تحليل البدائل الموجودة والفجوة السوقية (Competitive Gap)</div></div><div class="overview-item" data-index="6"><div class="overview-num">شريحة 7 من 14</div><div class="overview-title">الحل المقترح: منظومة ميزان وتكامل الأطراف الخمسة (Ecosystem)</div></div><div class="overview-item" data-index="7"><div class="overview-num">شريحة 8 من 14</div><div class="overview-title">البنية التقنية للذكاء الاصطناعي: أربعة محركات هندسية منضبطة</div></div><div class="overview-item" data-index="8"><div class="overview-num">شريحة 9 من 14</div><div class="overview-title">مسار التشغيل المتكامل والمخرجات المؤتمتة (5 خطوات)</div></div><div class="overview-item" data-index="9"><div class="overview-num">شريحة 10 من 14</div><div class="overview-title">دراسة حالة كمية: محاكاة أثر التوثيق الدقيق على مُصدِّر يوريا مصري</div></div><div class="overview-item" data-index="10"><div class="overview-num">شريحة 11 من 14</div><div class="overview-title">البُعد السياساتي الحكومي: التوأم الرقمي والبيئة التجريبية (B2G Sandbox)</div></div><div class="overview-item" data-index="11"><div class="overview-num">شريحة 12 من 14</div><div class="overview-title">النموذج المالي واقتصاديات الوحدة: سيناريو تحفظي لثلاث سنوات</div></div><div class="overview-item" data-index="12"><div class="overview-num">شريحة 13 من 14</div><div class="overview-title">خارطة طريق التنفيذ التجريبي وإدارة المخاطر (12 شهراً)</div></div><div class="overview-item" data-index="13"><div class="overview-num">شريحة 14 من 14</div><div class="overview-title">الخاتمة وأهم أسئلة المناقشة المتوقعة من الدكتور (Defense Q&amp;A)</div></div></div>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification -->
+  <div class="toast" id="toastMsg"></div>
+
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const stageWrapper = document.getElementById('stageWrapper');
+      const stageScaler = document.getElementById('stageScaler');
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const slideSelector = document.getElementById('slideSelector');
+      const overviewBtn = document.getElementById('overviewBtn');
+      const overviewModal = document.getElementById('overviewModal');
+      const closeOverviewBtn = document.getElementById('closeOverviewBtn');
+      const overviewGrid = document.getElementById('overviewGrid');
+      const notesBtn = document.getElementById('notesBtn');
+      const notesDrawer = document.getElementById('notesDrawer');
+      const notesContent = document.getElementById('notesContent');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const printBtn = document.getElementById('printBtn');
+      const toastMsg = document.getElementById('toastMsg');
+
+      let currentIndex = 0;
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastMsg.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastMsg.classList.remove('show'), 2800);
+      }
+
+      // Scale 1280x720 16:9 canvas cleanly into any viewport size
+      function resizeStage() {
+        const rect = stageWrapper.getBoundingClientRect();
+        const availW = Math.max(rect.width - 24, 280);
+        const availH = Math.max(rect.height - 24, 160);
+        const scale = Math.min(availW / 1280, availH / 720);
+        stageScaler.style.transform = `scale(${scale})`;
+      }
+
+      // Populate dropdown and overview modal
+      function initNavigationLists() {
+        slides.forEach((slide, idx) => {
+          const title = slide.getAttribute('data-title') || `شريحة ${idx + 1}`;
+          const opt = document.createElement('option');
+          opt.value = idx;
+          opt.textContent = `${idx + 1}. ${title}`;
+          slideSelector.appendChild(opt);
+
+          const card = document.createElement('div');
+          card.className = 'overview-item';
+          card.dataset.index = idx;
+          card.innerHTML = `<div class="overview-num">شريحة ${idx + 1} من ${slides.length}</div><div class="overview-title">${title}</div>`;
+          card.addEventListener('click', () => {
+            goToSlide(idx);
+            overviewModal.classList.remove('open');
+          });
+          overviewGrid.appendChild(card);
+        });
+      }
+
+      function goToSlide(index) {
+        if (index < 0 || index >= slides.length) return;
+        slides[currentIndex].classList.remove('active');
+        currentIndex = index;
+        slides[currentIndex].classList.add('active');
+
+        slideSelector.value = currentIndex;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === slides.length - 1;
+
+        const notes = slides[currentIndex].getAttribute('data-notes') || 'لا توجد ملاحظات إضافية لهذه الشريحة.';
+        notesContent.textContent = notes;
+
+        Array.from(overviewGrid.children).forEach((el, i) => {
+          el.classList.toggle('current', i === currentIndex);
+        });
+      }
+
+      prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+      slideSelector.addEventListener('change', (e) => goToSlide(Number(e.target.value)));
+
+      overviewBtn.addEventListener('click', () => overviewModal.classList.add('open'));
+      closeOverviewBtn.addEventListener('click', () => overviewModal.classList.remove('open'));
+      overviewModal.addEventListener('click', (e) => {
+        if (e.target === overviewModal) overviewModal.classList.remove('open');
+      });
+
+      notesBtn.addEventListener('click', () => {
+        notesDrawer.classList.toggle('open');
+        setTimeout(resizeStage, 30);
+      });
+
+      fullscreenBtn.addEventListener('click', () => {
+        try {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {
+              showToast('وضع ملء الشاشة غير متاح داخل إطار المعاينة؛ افتح الملف في تبويب مستقل.');
+            });
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          showToast('وضع ملء الشاشة غير متاح في هذه النافذة.');
+        }
+      });
+
+      printBtn.addEventListener('click', () => {
+        window.print();
+      });
+
+      // RTL Keyboard Navigation: ArrowLeft = Next, ArrowRight = Previous
+      document.addEventListener('keydown', (e) => {
+        if (overviewModal.classList.contains('open')) {
+          if (e.key === 'Escape') overviewModal.classList.remove('open');
+          return;
+        }
+        if (e.key === 'ArrowLeft' || e.key === ' ') {
+          e.preventDefault();
+          goToSlide(currentIndex + 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToSlide(currentIndex - 1);
+        }
+      });
+
+      // Touch Swipe Support for Mobile & Tablet
+      let touchStartX = 0;
+      stageWrapper.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+
+      stageWrapper.addEventListener('touchend', (e) => {
+        const deltaX = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          // In RTL: swipe right-to-left (deltaX < 0) advances to next slide
+          if (deltaX < 0) goToSlide(currentIndex + 1);
+          else goToSlide(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', resizeStage);
+      document.addEventListener('fullscreenchange', () => setTimeout(resizeStage, 60));
+
+      initNavigationLists();
+      goToSlide(0);
+      resizeStage();
+    })();
+  </script>
+
+</body></html>
